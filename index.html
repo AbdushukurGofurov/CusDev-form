@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Test Tadqiqoti</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
+.wrap { background: #fff; border-radius: 16px; padding: 2rem; max-width: 560px; width: 100%; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+.header { background: #EFF6FF; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+.header h1 { font-size: 18px; font-weight: 600; color: #1D4ED8; margin-bottom: 4px; }
+.header p { font-size: 13px; color: #6B7280; }
+.progress-wrap { margin-bottom: 1.5rem; }
+.progress-bar { height: 4px; background: #E5E7EB; border-radius: 2px; }
+.progress-fill { height: 100%; background: #2563EB; border-radius: 2px; transition: width 0.3s; }
+.step-label { font-size: 12px; color: #9CA3AF; margin-bottom: 6px; }
+.section { display: none; }
+.section.active { display: block; }
+.q-block { margin-bottom: 1.5rem; }
+.q-label { font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 8px; display: block; line-height: 1.5; }
+.q-hint { font-size: 12px; color: #9CA3AF; margin-bottom: 8px; }
+.option-list { display: flex; flex-direction: column; gap: 8px; }
+.option-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; cursor: pointer; transition: all 0.15s; }
+.option-item:hover { background: #F9FAFB; border-color: #93C5FD; }
+.option-item input[type="radio"], .option-item input[type="checkbox"] { accent-color: #2563EB; width: 16px; height: 16px; flex-shrink: 0; }
+.option-item span { font-size: 14px; color: #374151; }
+.option-item.selected { background: #EFF6FF; border-color: #2563EB; }
+.group-box { background: #F9FAFB; border-radius: 10px; padding: 1rem; margin-bottom: 10px; }
+.group-title { font-size: 11px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.text-input { width: 100%; padding: 10px 14px; font-size: 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; background: #fff; color: #111827; font-family: inherit; transition: border-color 0.15s; }
+.text-input:focus { outline: none; border-color: #2563EB; }
+.inline-input { display: inline-block; width: 160px; padding: 4px 10px; font-size: 13px; border: 1px solid #D1D5DB; border-radius: 6px; margin-left: 6px; vertical-align: middle; font-family: inherit; }
+.inline-input:focus { outline: none; border-color: #2563EB; }
+.phone-wrap { display: flex; gap: 8px; align-items: center; }
+.phone-prefix { padding: 10px 14px; border: 1.5px solid #E5E7EB; border-radius: 10px; font-size: 14px; color: #6B7280; background: #F9FAFB; white-space: nowrap; }
+.rating-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.rating-btn { padding: 8px 14px; border: 1.5px solid #E5E7EB; border-radius: 8px; font-size: 13px; cursor: pointer; background: #fff; color: #374151; transition: all 0.15s; }
+.rating-btn:hover { border-color: #93C5FD; background: #F9FAFB; }
+.rating-btn.selected { background: #EFF6FF; border-color: #2563EB; color: #1D4ED8; }
+.nav-btns { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; gap: 12px; }
+.btn { padding: 11px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid #D1D5DB; background: #fff; color: #374151; transition: all 0.15s; font-family: inherit; }
+.btn:hover { background: #F9FAFB; }
+.btn-primary { background: #2563EB; color: #fff; border-color: #2563EB; }
+.btn-primary:hover { background: #1D4ED8; }
+.error-msg { font-size: 13px; color: #DC2626; margin-top: 6px; display: none; }
+.success-wrap { text-align: center; padding: 3rem 1.5rem; }
+.success-icon { font-size: 56px; margin-bottom: 1rem; }
+.success-title { font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 10px; }
+.success-msg { font-size: 15px; color: #6B7280; line-height: 1.7; }
+.notice { font-size: 13px; color: #6B7280; margin-top: 12px; background: #FEF9C3; border-radius: 8px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="progress-wrap">
+    <p class="step-label" id="step-label">1 / 7</p>
+    <div class="progress-bar"><div class="progress-fill" id="progress" style="width:14%"></div></div>
+  </div>
+
+  <div class="header">
+    <h1>Mock Test Tadqiqoti</h1>
+    <p>Imtihon tayyorgarligingiz haqida bir necha savol — 2-3 daqiqa vaqtingizni oladi.</p>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div id="s1" class="section active">
+    <div class="q-block">
+      <label class="q-label">Siz hozir qaysi bosqichdasiz?</label>
+      <div class="option-list" id="q1">
+        <label class="option-item"><input type="radio" name="q1" value="Maktab o'quvchisi (9-11 sinf)"><span>Maktab o'quvchisi (9-11 sinf)</span></label>
+        <label class="option-item"><input type="radio" name="q1" value="Universitet talabasi"><span>Universitet talabasi</span></label>
+        <label class="option-item"><input type="radio" name="q1" value="Ishlovchi / katta yoshli"><span>Ishlovchi / katta yoshli</span></label>
+      </div>
+      <p class="error-msg" id="err-q1">Iltimos, birini tanlang</p>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">Qaysi imtihon yoki sertifikatga tayyorlanmoqdasiz?</label>
+      <p class="q-hint">Bir nechta tanlash mumkin</p>
+      <div class="group-box">
+        <div class="group-title">Til sertifikatlari</div>
+        <div class="option-list">
+          <label class="option-item"><input type="checkbox" name="q2" value="IELTS"><span>IELTS</span></label>
+          <label class="option-item"><input type="checkbox" name="q2" value="TOEFL"><span>TOEFL</span></label>
+          <label class="option-item"><input type="checkbox" name="q2" value="til-boshqa"><span>Boshqa: <input class="inline-input" id="q2-til" placeholder="Yozing..."></span></label>
+        </div>
+      </div>
+      <div class="group-box">
+        <div class="group-title">Milliy imtihonlar</div>
+        <div class="option-list">
+          <label class="option-item"><input type="checkbox" name="q2" value="DTM (kirish imtihoni)"><span>DTM (kirish imtihoni)</span></label>
+          <label class="option-item"><input type="checkbox" name="q2" value="fan-olimpiada"><span>Fan olimpiadasi: <input class="inline-input" id="q2-fan" placeholder="Fan nomi..."></span></label>
+          <label class="option-item"><input type="checkbox" name="q2" value="milliy-boshqa"><span>Boshqa: <input class="inline-input" id="q2-mil" placeholder="Yozing..."></span></label>
+        </div>
+      </div>
+      <div class="group-box">
+        <div class="group-title">Xalqaro akademik imtihonlar</div>
+        <div class="option-list">
+          <label class="option-item"><input type="checkbox" name="q2" value="SAT"><span>SAT</span></label>
+          <label class="option-item"><input type="checkbox" name="q2" value="xalqaro-boshqa"><span>Boshqa: <input class="inline-input" id="q2-xal" placeholder="Yozing..."></span></label>
+        </div>
+      </div>
+      <p class="error-msg" id="err-q2">Kamida bittasini tanlang</p>
+    </div>
+
+    <div class="nav-btns">
+      <span></span>
+      <button class="btn btn-primary" onclick="next1()">Davom etish</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div id="s2" class="section">
+    <div class="q-block">
+      <label class="q-label">Imtihonga tayyorgarlik jarayonida mock test yoki sinov imtihon topshirganmisiz?</label>
+      <div class="option-list" id="q3">
+        <label class="option-item"><input type="radio" name="q3" value="Ha, muntazam topshiraman"><span>Ha, muntazam topshiraman</span></label>
+        <label class="option-item"><input type="radio" name="q3" value="Ha, ba'zan topshiraman"><span>Ha, ba'zan topshiraman</span></label>
+        <label class="option-item"><input type="radio" name="q3" value="Bir-ikki marta sinab ko'rganman"><span>Bir-ikki marta sinab ko'rganman</span></label>
+        <label class="option-item"><input type="radio" name="q3" value="Yo'q, hech topshirmaganman"><span>Yo'q, hech topshirmaganman</span></label>
+      </div>
+      <p class="error-msg" id="err-q3">Iltimos, birini tanlang</p>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" onclick="goTo('s2','s1',1)">Orqaga</button>
+      <button class="btn btn-primary" onclick="routeQ3()">Davom etish</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3A (ha) -->
+  <div id="s3a" class="section">
+    <div class="q-block">
+      <label class="q-label">Mock testni qayerda topshirasiz?</label>
+      <p class="q-hint">Bir nechta tanlash mumkin</p>
+      <div class="option-list" id="q4a">
+        <label class="option-item"><input type="checkbox" name="q4a" value="Maxsus saytlarda"><span>Maxsus saytlarda</span></label>
+        <label class="option-item"><input type="checkbox" name="q4a" value="Ilovalar orqali"><span>Ilovalar orqali</span></label>
+        <label class="option-item"><input type="checkbox" name="q4a" value="O'quv markazida / repetitorda"><span>O'quv markazida / repetitorda</span></label>
+        <label class="option-item"><input type="checkbox" name="q4a" value="Kitob / qo'llanmadan o'zim"><span>Kitob / qo'llanmadan o'zim</span></label>
+        <label class="option-item"><input type="checkbox" name="q4a" value="q4a-boshqa"><span>Boshqa: <input class="inline-input" id="q4a-other" placeholder="Yozing..."></span></label>
+      </div>
+      <p class="error-msg" id="err-q4a">Kamida bittasini tanlang</p>
+    </div>
+    <div class="q-block">
+      <label class="q-label">Qaysi sayt yoki ilovadan foydalanasiz?</label>
+      <textarea class="text-input" id="q5a" rows="3" placeholder="Masalan: British Council, IELTS.org, Duolingo..."></textarea>
+    </div>
+    <div class="q-block">
+      <label class="q-label">Mock test topshirishda qanday muammolarga duch kelasiz?</label>
+      <p class="q-hint">Bir nechta tanlash mumkin</p>
+      <div class="option-list" id="q6a">
+        <label class="option-item"><input type="checkbox" name="q6a" value="Savollar haqiqiy imtihonga o'xshamaydi"><span>Savollar haqiqiy imtihonga o'xshamaydi</span></label>
+        <label class="option-item"><input type="checkbox" name="q6a" value="Natijalar tushuntirish bilan kelmaydi"><span>Natijalar tushuntirish bilan kelmaydi</span></label>
+        <label class="option-item"><input type="checkbox" name="q6a" value="Interfeys qulay emas"><span>Interfeys qulay emas</span></label>
+        <label class="option-item"><input type="checkbox" name="q6a" value="Pullik, qimmat"><span>Pullik, qimmat</span></label>
+        <label class="option-item"><input type="checkbox" name="q6a" value="Muammo yo'q, qoniqaman"><span>Muammo yo'q, qoniqaman</span></label>
+        <label class="option-item"><input type="checkbox" name="q6a" value="q6a-boshqa"><span>Boshqa: <input class="inline-input" id="q6a-other" placeholder="Yozing..."></span></label>
+      </div>
+      <p class="error-msg" id="err-q6a">Kamida bittasini tanlang</p>
+    </div>
+    <div class="q-block">
+      <label class="q-label">Hozir foydalanayotgan mock test xizmatingizga umumiy bahongiz?</label>
+      <div class="rating-row" id="q7a">
+        <button class="rating-btn" onclick="rate('q7a',this,'⭐ Juda yomon')">⭐ Juda yomon</button>
+        <button class="rating-btn" onclick="rate('q7a',this,'⭐⭐ Yomon')">⭐⭐ Yomon</button>
+        <button class="rating-btn" onclick="rate('q7a',this,'⭐⭐⭐ O\'rtacha')">⭐⭐⭐ O'rtacha</button>
+        <button class="rating-btn" onclick="rate('q7a',this,'⭐⭐⭐⭐ Yaxshi')">⭐⭐⭐⭐ Yaxshi</button>
+        <button class="rating-btn" onclick="rate('q7a',this,'⭐⭐⭐⭐⭐ Juda yaxshi')">⭐⭐⭐⭐⭐ Juda yaxshi</button>
+      </div>
+      <p class="error-msg" id="err-q7a">Iltimos, baho bering</p>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" onclick="goTo('s3a','s2',2)">Orqaga</button>
+      <button class="btn btn-primary" onclick="next3a()">Davom etish</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3B (yo'q) -->
+  <div id="s3b" class="section">
+    <div class="q-block">
+      <label class="q-label">Nima uchun mock test topshirmadingiz?</label>
+      <p class="q-hint">Bir nechta tanlash mumkin</p>
+      <div class="option-list" id="q4b">
+        <label class="option-item"><input type="checkbox" name="q4b" value="Qayerdan topishni bilmaganman"><span>Qayerdan topishni bilmaganman</span></label>
+        <label class="option-item"><input type="checkbox" name="q4b" value="Kerak deb o'ylamagan"><span>Kerak deb o'ylamagan</span></label>
+        <label class="option-item"><input type="checkbox" name="q4b" value="Vaqtim bo'lmagan"><span>Vaqtim bo'lmagan</span></label>
+        <label class="option-item"><input type="checkbox" name="q4b" value="Bepul variant topolmadim"><span>Bepul variant topolmadim</span></label>
+        <label class="option-item"><input type="checkbox" name="q4b" value="Pullik bo'lsa to'lamoqchi emasman"><span>Pullik bo'lsa to'lamoqchi emasman</span></label>
+        <label class="option-item"><input type="checkbox" name="q4b" value="q4b-boshqa"><span>Boshqa: <input class="inline-input" id="q4b-other" placeholder="Yozing..."></span></label>
+      </div>
+      <p class="error-msg" id="err-q4b">Kamida bittasini tanlang</p>
+    </div>
+    <div class="q-block">
+      <label class="q-label">Hozir tayyorgarlik uchun asosan nimadan foydalanasiz?</label>
+      <p class="q-hint">Bir nechta tanlash mumkin</p>
+      <div class="option-list" id="q5b">
+        <label class="option-item"><input type="checkbox" name="q5b" value="YouTube darsliklar"><span>YouTube darsliklar</span></label>
+        <label class="option-item"><input type="checkbox" name="q5b" value="Repetitor"><span>Repetitor</span></label>
+        <label class="option-item"><input type="checkbox" name="q5b" value="O'quv markazi"><span>O'quv markazi</span></label>
+        <label class="option-item"><input type="checkbox" name="q5b" value="Kitob / qo'llanmalar"><span>Kitob / qo'llanmalar</span></label>
+        <label class="option-item"><input type="checkbox" name="q5b" value="Telegram guruhlar"><span>Telegram guruhlar</span></label>
+        <label class="option-item"><input type="checkbox" name="q5b" value="q5b-boshqa"><span>Boshqa: <input class="inline-input" id="q5b-other" placeholder="Yozing..."></span></label>
+      </div>
+      <p class="error-msg" id="err-q5b">Kamida bittasini tanlang</p>
+    </div>
+    <div class="q-block">
+      <label class="q-label">Qanday sharoitda mock test topshirgan bo'lardingiz?</label>
+      <p class="q-hint">Bir nechta tanlash mumkin</p>
+      <div class="option-list" id="q6b">
+        <label class="option-item"><input type="checkbox" name="q6b" value="Bepul bo'lsa"><span>Bepul bo'lsa</span></label>
+        <label class="option-item"><input type="checkbox" name="q6b" value="Qulay sayt yoki ilova bo'lsa"><span>Qulay sayt yoki ilova bo'lsa</span></label>
+        <label class="option-item"><input type="checkbox" name="q6b" value="Haqiqiy imtihonga o'xshash bo'lsa"><span>Haqiqiy imtihonga o'xshash bo'lsa</span></label>
+        <label class="option-item"><input type="checkbox" name="q6b" value="Do'stlarim ham ishlatsa"><span>Do'stlarim ham ishlatsa</span></label>
+        <label class="option-item"><input type="checkbox" name="q6b" value="Natijalar tahlil qilib berilsa"><span>Natijalar tahlil qilib berilsa</span></label>
+        <label class="option-item"><input type="checkbox" name="q6b" value="q6b-boshqa"><span>Boshqa: <input class="inline-input" id="q6b-other" placeholder="Yozing..."></span></label>
+      </div>
+      <p class="error-msg" id="err-q6b">Kamida bittasini tanlang</p>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" onclick="goTo('s3b','s2',2)">Orqaga</button>
+      <button class="btn btn-primary" onclick="next3b()">Davom etish</button>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div id="s4" class="section">
+    <div class="q-block">
+      <label class="q-label">Sifatli mock test platformasida siz uchun eng muhim narsa nima?</label>
+      <p class="q-hint">Maksimum 3 ta tanlang</p>
+      <div class="option-list" id="q8">
+        <label class="option-item"><input type="checkbox" name="q8" value="Haqiqiy imtihon formatiga o'xshashligi"><span>Haqiqiy imtihon formatiga o'xshashligi</span></label>
+        <label class="option-item"><input type="checkbox" name="q8" value="Har bir savol bo'yicha tushuntirish"><span>Har bir savol bo'yicha tushuntirish</span></label>
+        <label class="option-item"><input type="checkbox" name="q8" value="Vaqt hisoblagich (timer)"><span>Vaqt hisoblagich (timer)</span></label>
+        <label class="option-item"><input type="checkbox" name="q8" value="Natijalar tahlili va zaif tomonlarni ko'rsatish"><span>Natijalar tahlili va zaif tomonlarni ko'rsatish</span></label>
+        <label class="option-item"><input type="checkbox" name="q8" value="O'zbekcha interfeys"><span>O'zbekcha interfeys</span></label>
+        <label class="option-item"><input type="checkbox" name="q8" value="q8-boshqa"><span>Boshqa: <input class="inline-input" id="q8-other" placeholder="Yozing..."></span></label>
+      </div>
+      <p class="error-msg" id="err-q8">Kamida 1, maksimum 3 ta tanlang</p>
+    </div>
+    <div class="q-block">
+      <label class="q-label">Bunday platforma pullik bo'lsa, oyiga qancha to'lashga tayyor bo'lardingiz?</label>
+      <div class="option-list" id="q9">
+        <label class="option-item"><input type="radio" name="q9" value="To'lamayman, bepul bo'lishi kerak"><span>To'lamayman, bepul bo'lishi kerak</span></label>
+        <label class="option-item"><input type="radio" name="q9" value="10 000 – 30 000 so'm"><span>10 000 – 30 000 so'm</span></label>
+        <label class="option-item"><input type="radio" name="q9" value="30 000 – 60 000 so'm"><span>30 000 – 60 000 so'm</span></label>
+        <label class="option-item"><input type="radio" name="q9" value="60 000 – 100 000 so'm"><span>60 000 – 100 000 so'm</span></label>
+        <label class="option-item"><input type="radio" name="q9" value="100 000 so'mdan yuqori"><span>100 000 so'mdan yuqori</span></label>
+      </div>
+      <p class="error-msg" id="err-q9">Iltimos, birini tanlang</p>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" id="s4-back" onclick="backFromS4()">Orqaga</button>
+      <button class="btn btn-primary" onclick="next4()">Davom etish</button>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div id="s5" class="section">
+    <div class="q-block">
+      <p style="font-size:15px;color:#374151;line-height:1.7;margin-bottom:1rem;">Biz hozir imtihonlarga online tayyorgarlik uchun maxsus platforma ustida ishlamoqdamiz. Platformamizni yaxshilash uchun sizning fikringiz bizga juda muhim. Agar 10 daqiqa vaqtingizni ajratsangiz, siz bilan qisqacha suhbatlashmoqchi edik.</p>
+      <label class="q-label">Raqamingizni qoldirasizmi?</label>
+      <div class="option-list" id="q10">
+        <label class="option-item"><input type="radio" name="q10" value="ha" onchange="showPhone(true)"><span>Ha</span></label>
+        <label class="option-item"><input type="radio" name="q10" value="yoq" onchange="showPhone(false)"><span>Yo'q</span></label>
+      </div>
+      <p class="error-msg" id="err-q10">Iltimos, birini tanlang</p>
+    </div>
+
+    <div id="phone-block" style="display:none">
+      <div class="q-block">
+        <label class="q-label">Telefon raqamingiz</label>
+        <div class="phone-wrap">
+          <span class="phone-prefix">+998</span>
+          <input class="text-input" id="q-phone" type="tel" placeholder="90 123 45 67" style="flex:1">
+        </div>
+        <p class="error-msg" id="err-phone">Raqamni kiriting</p>
+      </div>
+      <div class="q-block">
+        <label class="q-label">Qaysi vaqt oralig'ida aloqaga chiqsak qulay?</label>
+        <div class="option-list" id="q11">
+          <label class="option-item"><input type="radio" name="q11" value="10:00 – 12:00"><span>10:00 – 12:00</span></label>
+          <label class="option-item"><input type="radio" name="q11" value="14:00 – 18:00"><span>14:00 – 18:00</span></label>
+          <label class="option-item"><input type="radio" name="q11" value="20:00 – 23:00"><span>20:00 – 23:00</span></label>
+        </div>
+        <p class="error-msg" id="err-q11">Iltimos, vaqtni tanlang</p>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn" onclick="goTo('s5','s4',5)">Orqaga</button>
+      <button class="btn btn-primary" onclick="submitForm()">Yuborish ✓</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS (raqam qoldirdi) -->
+  <div id="s-yes" class="section">
+    <div class="success-wrap">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Rahmat!</div>
+      <div class="success-msg">Javoblaringiz qabul qilindi. Tez orada siz bilan bog'lanamiz!</div>
+      <div class="notice">📞 Qo'ng'iroq <strong>+998 94 888 32 23</strong> raqamidan keladi — iloji boricha javob bering.</div>
+    </div>
+  </div>
+
+  <!-- SUCCESS (raqam qoldirmadi) -->
+  <div id="s-no" class="section">
+    <div class="success-wrap">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Rahmat!</div>
+      <div class="success-msg">Javoblaringiz qabul qilindi. Vaqtingiz uchun minnatdormiz.<br><br>Imtihonингизga omad va zafar tilaymiz! 🎯</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WEBHOOK = 'https://abdushukur.app.n8n.cloud/webhook/cusdev';
+let prevSection = '';
+let ratings = {};
+
+function goTo(from, to, step) {
+  document.getElementById(from).classList.remove('active');
+  document.getElementById(to).classList.add('active');
+  setStep(step);
+  window.scrollTo(0,0);
+}
+
+function setStep(n) {
+  document.getElementById('step-label').textContent = n + ' / 7';
+  document.getElementById('progress').style.width = (n/7*100) + '%';
+}
+
+function getRadio(name) {
+  const el = document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : null;
+}
+
+function getChecks(name) {
+  return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(e => e.value);
+}
+
+function showErr(id, show) {
+  const el = document.getElementById('err-'+id);
+  if(el) el.style.display = show ? 'block' : 'none';
+}
+
+function rate(group, btn, val) {
+  document.querySelectorAll('#'+group+' .rating-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  ratings[group] = val;
+  showErr(group, false);
+}
+
+function showPhone(show) {
+  document.getElementById('phone-block').style.display = show ? 'block' : 'none';
+}
+
+document.addEventListener('change', function(e) {
+  if(e.target.name === 'q8') {
+    const checked = document.querySelectorAll('input[name="q8"]:checked').length;
+    if(checked > 3) { e.target.checked = false; return; }
+  }
+  document.querySelectorAll('.option-item').forEach(l => {
+    const inp = l.querySelector('input[type="radio"],input[type="checkbox"]');
+    if(inp) l.classList.toggle('selected', inp.checked);
+  });
+});
+
+function next1() {
+  let ok = true;
+  if(!getRadio('q1')) { showErr('q1', true); ok = false; } else showErr('q1', false);
+  if(getChecks('q2').length === 0) { showErr('q2', true); ok = false; } else showErr('q2', false);
+  if(!ok) return;
+  goTo('s1','s2',2);
+}
+
+function routeQ3() {
+  const v = getRadio('q3');
+  if(!v) { showErr('q3', true); return; }
+  showErr('q3', false);
+  if(v === "Yo'q, hech topshirmaganman") {
+    prevSection = 's3b';
+    goTo('s2','s3b',3);
+  } else {
+    prevSection = 's3a';
+    goTo('s2','s3a',3);
+  }
+}
+
+function next3a() {
+  let ok = true;
+  if(getChecks('q4a').length === 0) { showErr('q4a', true); ok = false; } else showErr('q4a', false);
+  if(getChecks('q6a').length === 0) { showErr('q6a', true); ok = false; } else showErr('q6a', false);
+  if(!ratings['q7a']) { showErr('q7a', true); ok = false; } else showErr('q7a', false);
+  if(!ok) return;
+  goTo('s3a','s4',5);
+}
+
+function next3b() {
+  let ok = true;
+  if(getChecks('q4b').length === 0) { showErr('q4b', true); ok = false; } else showErr('q4b', false);
+  if(getChecks('q5b').length === 0) { showErr('q5b', true); ok = false; } else showErr('q5b', false);
+  if(getChecks('q6b').length === 0) { showErr('q6b', true); ok = false; } else showErr('q6b', false);
+  if(!ok) return;
+  goTo('s3b','s4',5);
+}
+
+function next4() {
+  let ok = true;
+  const q8 = getChecks('q8').length;
+  if(q8 === 0 || q8 > 3) { showErr('q8', true); ok = false; } else showErr('q8', false);
+  if(!getRadio('q9')) { showErr('q9', true); ok = false; } else showErr('q9', false);
+  if(!ok) return;
+  goTo('s4','s5',6);
+}
+
+function backFromS4() {
+  goTo('s4', prevSection || 's3a', 3);
+}
+
+function collectData() {
+  const d = {};
+  d.bosqich = getRadio('q1');
+  let imtihon = getChecks('q2');
+  const tilOther = document.getElementById('q2-til').value;
+  const fanOther = document.getElementById('q2-fan').value;
+  const milOther = document.getElementById('q2-mil').value;
+  const xalOther = document.getElementById('q2-xal').value;
+  if(tilOther) imtihon.push('Til-boshqa: '+tilOther);
+  if(fanOther) imtihon.push('Fan: '+fanOther);
+  if(milOther) imtihon.push('Milliy-boshqa: '+milOther);
+  if(xalOther) imtihon.push('Xalqaro-boshqa: '+xalOther);
+  d.imtihon = imtihon.join(', ');
+  d.mock_odati = getRadio('q3');
+
+  if(prevSection === 's3a') {
+    let joyi = getChecks('q4a');
+    const j4a = document.getElementById('q4a-other').value;
+    if(j4a) joyi.push('Boshqa: '+j4a);
+    d.mock_joyi = joyi.join(', ');
+    d.sayt_ilova = document.getElementById('q5a').value;
+    let muu = getChecks('q6a');
+    const m6a = document.getElementById('q6a-other').value;
+    if(m6a) muu.push('Boshqa: '+m6a);
+    d.muammolar = muu.join(', ');
+    d.baho = ratings['q7a'] || '';
+  } else {
+    let sab = getChecks('q4b');
+    const s4b = document.getElementById('q4b-other').value;
+    if(s4b) sab.push('Boshqa: '+s4b);
+    d.topshirmaslik_sababi = sab.join(', ');
+    let man = getChecks('q5b');
+    const m5b = document.getElementById('q5b-other').value;
+    if(m5b) man.push('Boshqa: '+m5b);
+    d.hozir_manba = man.join(', ');
+    let sha = getChecks('q6b');
+    const s6b = document.getElementById('q6b-other').value;
+    if(s6b) sha.push('Boshqa: '+s6b);
+    d.qanday_sharoit = sha.join(', ');
+  }
+
+  let muh = getChecks('q8');
+  const m8 = document.getElementById('q8-other').value;
+  if(m8) muh.push('Boshqa: '+m8);
+  d.muhim_xususiyat = muh.join(', ');
+  d.tolov = getRadio('q9');
+  d.suhbat_roziligi = getRadio('q10');
+  d.telefon = document.getElementById('q-phone').value || '';
+  d.qulay_vaqt = getRadio('q11') || '';
+  d.vaqt = new Date().toLocaleString('uz-UZ');
+  return d;
+}
+
+async function submitForm() {
+  const roz = getRadio('q10');
+  if(!roz) { showErr('q10', true); return; }
+  showErr('q10', false);
+
+  if(roz === 'ha') {
+    const ph = document.getElementById('q-phone').value.trim();
+    if(!ph) { document.getElementById('err-phone').style.display='block'; return; }
+    document.getElementById('err-phone').style.display='none';
+    if(!getRadio('q11')) { showErr('q11', true); return; }
+    showErr('q11', false);
+  }
+
+  const data = collectData();
+  try {
+    await fetch(WEBHOOK, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(data),
+      mode: 'no-cors'
+    });
+  } catch(e) {}
+
+  document.getElementById('s5').classList.remove('active');
+  if(roz === 'ha') {
+    document.getElementById('s-yes').classList.add('active');
+  } else {
+    document.getElementById('s-no').classList.add('active');
+  }
+  setStep(7);
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
